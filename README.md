@@ -24,3 +24,19 @@ GitHub Pages は1つのサイトが 1GB までなので、本体に入りきら�
 ## 公開の設定
 
 Settings → Pages → Build and deployment の Source は **GitHub Actions**。`main` に push すると `.github/workflows/deploy.yml` が `enc/` と `index.html` を公開します。
+
+## 自動マージ
+
+持ち主がこのリポジトリのブランチから出した `main` へのプルリクエストは、テストが通れば自動でマージされ、公開まで進みます（本体・勉強ホームと同じしくみ）。
+
+1. 「自動マージのテスト」（`.github/workflows/automerge-test.yml`）が確かめる
+   - `enc/` の外に `README.md`・`index.html`・`.github/` 以外のファイルがない
+   - `enc/` の中がどれも暗号化したファイル（名前が `.bin` で終わり、頭が `KKE1`）
+2. 通ったら「自動マージ」（`.github/workflows/automerge.yml`）がマージして、公開（`deploy.yml`）を呼ぶ
+
+次のものを含むプルリクエストは自動ではマージせず、理由をコメントに書いて止まります。持ち主が中身を見て手でマージします（一覧は `.github/automerge-manual.txt`）。
+
+- `.github/` の中（この仕組みと公開の設定）
+- `enc/` のファイルを **消す・名前を変える** もの（本体の画面が読めなくなる）。足す・同じ名前で差し替えるのは自動
+
+自動マージで公開が早く済むので、「このサイトに公開されてから本体の変更をマージする」順番は守りやすくなります。本体の変更をマージする前に、このリポジトリの Actions で公開が終わったことを確かめてください。
