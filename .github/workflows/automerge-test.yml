@@ -1,0 +1,37 @@
+name: 自動マージのテスト
+
+# main へのプルリクエストを確かめる（README の「自動マージ」）。通ったら「自動マージ」（automerge.yml）が続きを行う。
+#   ・enc/ の外に README.md・index.html・.github/ 以外のファイルがないこと
+#   ・enc/ の中がどれも暗号化したファイル（.bin・頭が KKE1）であること
+#   ・自動マージの判定のスクリプトが正しく動くこと
+# プルリクエストの中身を動かすので、読む権限しか渡さない。
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: automerge-test-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.user.login == github.repository_owner &&
+      github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: 暗号化していないファイルがないか確かめる
+        run: node .github/check-enc.mjs
+      - name: 自動マージの判定を試す
+        run: node --test .github/automerge-check.test.mjs
