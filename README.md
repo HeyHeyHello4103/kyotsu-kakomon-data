@@ -9,7 +9,7 @@ GitHub Pages は1つのサイトが 1GB までなので、本体に入りきら�
 | データ | 場所 | サイトでの場所 |
 |---|---|---|
 | 英語リスニングの音声（本試・追試 2006〜2026年の42回） | `enc/audio/<回>.mp3.bin` | `/kyotsu-kakomon-data/enc/audio/<回>.mp3.bin` |
-| 東大リスニングの音声（東大 第3問 2001〜2025年の75本・新キムタツ33本・キムタツSuper 30本。勉強ホームのサイト anki-cards の `listen/` が読む） | `enc/listen/audio/<名前>.mp3.bin`（`2001-3A`・`kb/1-A`・`ks/1-A` など） | `/kyotsu-kakomon-data/enc/listen/audio/<名前>.mp3.bin` |
+| 東大リスニングの音声（東大 第3問 2001〜2025年の75本。勉強ホームのサイト anki-cards の `listen/` が読む。キムタツ2冊は 2026-12-11 から anki-cards の `listen/admin/` に管理者の鍵で置く） | `enc/listen/audio/<名前>.mp3.bin`（`2001-3A` など） | `/kyotsu-kakomon-data/enc/listen/audio/<名前>.mp3.bin` |
 
 - どのファイルも本体と同じ鍵で **暗号化** してあり、そのままでは開けません。鍵はこのリポジトリにはありません（本体の README の「問題データの守り方」）
 - 回の id（`l2026m` など）は本体の `data/q.json` と同じです
